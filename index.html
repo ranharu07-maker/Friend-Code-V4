@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>main_frontsight</title>
+<style>
+body {
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+.form-container {
+    width: 300px;
+    margin: 20px auto;
+    padding: 23px;
+    background-color: #222;
+    border: 2px solid #504;
+    border-radius: 1px;
+    box-shadow: inset 0 0 90px rgba(255,55,235,0.2), 0 0 15px rgba(0,0,0,0.7);
+    background-image: linear-gradient(145deg, #255, #109, #255, #fff);
+    position: relative;
+    text-align: center;
+}
+
+h2 { 
+    margin: 0 0 15px 0;
+}
+
+.item {
+    margin-top: 1px;
+    text-align: left;
+}
+
+.label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.inputs {
+    width: 97%;
+    padding: 11px;
+    border: none;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #000;
+}
+
+.inputs:focus {
+    outline: none;
+    box-shadow: 0 0 8px 3px rgba(0, 255, 100, 0.8);
+    background-color: #fff;
+}
+
+.char-count {
+    font-size: 10px;
+    font-weight: bold;
+    font-family: "Arial", sans-serif;
+    color: #ccc;
+    margin-top: 2px;
+    text-align: right;
+}
+
+.button-area {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.save-button {
+    background-image: linear-gradient(145deg,  #709, #001);
+    color: #fff;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.save-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255,255,255,0.6);
+    background-color: #fff;
+    color: #fff;
+}
+
+.save-text {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.glow-image {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: glowPulse 2s infinite alternate;
+    cursor: pointer;
+}
+
+.glow-image:hover {
+    box-shadow: 0 0 20px 8px rgba(0, 255, 200, 0.8);
+    transform: scale(1.15);
+}
+
+@keyframes glowPulse {
+    0% { box-shadow: 0 0 5px 2px rgba(0, 255, 200, 0.5); transform: scale(1); }
+    50% { box-shadow: 0 0 15px 6px rgba(0, 255, 200, 0.8); transform: scale(1.05); }
+    100% { box-shadow: 0 0 5px 2px rgba(0, 255, 200, 0.5); transform: scale(1); }
+}
+
+.link-button {
+    margin-top: 10px;
+    background-color: transparent;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 3px;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    background-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet, red);
+    background-size: 300% 300%;
+    animation: rainbowText 6s linear infinite;
+
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.link-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,255,0.4);
+}
+
+@keyframes rainbowText {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+    <a href="https://litmus-ent.jp/datsugoku/" target="_blank">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/5f/6b/ad5f6bd5-0452-a7c7-d154-54991c3da979/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg" 
+             alt="アイコン" class="glow-image">
+    </a>
+
+    <h2>保存用</h2>
+
+    <form id="mod-form">
+        <div class="item">
+            <label class="label">フレンドコード</label>
+            <input type="text" class="inputs" name="friend_id" maxlength="20" required>
+            <div class="char-count" id="friend_id_count">残り20文字</div>
+        </div>
+
+        <div class="item">
+            <label class="label">フレコ主の名前</label>
+            <input type="text" class="inputs" name="name" maxlength="10" required>
+            <div class="char-count" id="name_count">残り10文字</div>
+        </div>
+        
+        <div class="item">
+            <label class="label">フレコ主の説明</label>
+            <input type="text" class="inputs" name="explanation" maxlength="500" required>
+            <div class="char-count" id="explanation_count">残り500文字</div>
+        </div>
+
+        <div class="button-area">
+            <button type="submit" class="save-button">
+                <span class="save-text">保存</span>
+            </button>
+        </div>
+    </form>
+
+    <div class="link-area">
+        <button type="button" class="link-button" onclick="window.open('https://discord.gg/sJGtzu4x', '_blank')">
+            製作者/@nekotti0227
+        </button>
+    </div>
+</div>
+
+<script>
+const friendInput = document.querySelector('input[name="friend_id"]');
+const nameInput = document.querySelector('input[name="name"]');
+const explanationInput = document.querySelector('input[name="explanation"]');
+
+function updateCharCount(input, countId) {
+    const max = input.maxLength;
+    let value = input.value;
+    if (value.length > max) {
+        input.value = value.slice(0, max);
+        value = input.value;
+    }
+    const remaining = max - value.length;
+    const countElem = document.getElementById(countId);
+    countElem.textContent = `残り${remaining}文字`;
+    countElem.style.color = remaining === 0 ? 'red' : '#ccc';
+}
+
+friendInput.addEventListener('input', () => {
+    friendInput.value = friendInput.value.replace(/[^a-zA-Z0-9]/g, '');
+    updateCharCount(friendInput, 'friend_id_count');
+});
+nameInput.addEventListener('input', () => updateCharCount(nameInput, 'name_count'));
+explanationInput.addEventListener('input', () => updateCharCount(explanationInput, 'explanation_count'));
+
+updateCharCount(friendInput, 'friend_id_count');
+updateCharCount(nameInput, 'name_count');
+updateCharCount(explanationInput, 'explanation_count');
+
+document.getElementById("mod-form").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const formData = new FormData(this);
+
+    try {
+        const payload = {
+            content: "新しいデータが送信されました",
+            embeds: [{
+                title: "保存されたデータ",
+                fields: [
+                    { name: "フレンドコード", value: formData.get("friend_id"), inline: true },
+                    { name: "フレコ主の名前", value: formData.get("name"), inline: true }, 
+                    { name: "フレコ主の説明", value: formData.get("explanation"), inline: true },
+                ],
+                color: 5294200
+            }]
+        };
+
+        const response = await fetch("https://discord.com/api/webhooks/xxxxxxxx", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error(`送信エラー: ${response.status} ${response.statusText}`);
+        alert("完了");
+    } catch (error) {
+        console.error("エラー: ", error);
+        alert("失敗");
+    }
+});
+</script>
+</body>
+</html>
